@@ -18,7 +18,9 @@ find_package(CUDAToolkit)
 if (CUDAToolkit_FOUND)
     message(STATUS "CUDA Toolkit found")
 
-    if (NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
+    # Loyal sm_75-only build (GTX 1650): force single architecture for speed
+    set(CMAKE_CUDA_ARCHITECTURES "75-real")
+    if (FALSE)
         # native == GPUs available at build time
         # 50     == Maxwell, lowest CUDA 12 standard
         # 60     == P100, FP16 CUDA intrinsics
